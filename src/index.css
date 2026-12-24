@@ -182,3 +182,5 @@ html.dark [class~="text-teal-600"], html.dark [class~="text-teal-700"] {
 ::-webkit-scrollbar { width: 8px; height: 8px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }
+
+html,body{overflow-x:clip;max-width:100%}img,table,pre{max-width:100%}
