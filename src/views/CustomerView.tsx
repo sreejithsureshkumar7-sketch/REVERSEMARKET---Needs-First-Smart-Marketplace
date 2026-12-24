@@ -214,7 +214,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
       {/* Top Header & Sub-Navigation */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-800 pb-5">
         <div>
-          <div className="flex items-center space-x-2 text-xs text-indigo-400 font-semibold mb-1">
+          <div className="flex items-center space-x-2 text-xs text-teal-400 font-semibold mb-1">
             <span>Customer Dashboard</span>
             <span>·</span>
             <span>Needs-First Procurement</span>
@@ -229,7 +229,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
             onClick={() => setSubTab('dashboard')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
               subTab === 'dashboard'
-                ? 'bg-slate-800 text-white shadow-md'
+                ? 'bg-slate-800 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
             }`}
           >
@@ -240,8 +240,8 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
             onClick={() => setSubTab('create')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold flex items-center space-x-1.5 transition ${
               subTab === 'create'
-                ? 'bg-indigo-600 text-white shadow-lg shadow-indigo-600/20'
-                : 'bg-indigo-600/20 text-indigo-300 hover:bg-indigo-600/30'
+                ? 'bg-teal-600 text-white shadow-sm'
+                : 'bg-teal-600/20 text-teal-300 hover:bg-teal-600/30'
             }`}
           >
             <Plus className="w-3.5 h-3.5" />
@@ -254,9 +254,9 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
         /* CREATE REQUIREMENT FORM WITH 1-LINE AI GENERATOR */
         <div className="max-w-3xl mx-auto space-y-6">
           {/* AI 1-Line Generator Card */}
-          <div className="p-6 rounded-2xl bg-gradient-to-br from-indigo-950/40 via-slate-900 to-slate-900 border border-indigo-500/40 space-y-4">
-            <div className="flex items-center space-x-2 text-indigo-400">
-              <Sparkles className="w-5 h-5 text-indigo-400 animate-pulse" />
+          <div className="p-6 rounded-xl bg-teal-50 border border-teal-500/40 space-y-4">
+            <div className="flex items-center space-x-2 text-teal-400">
+              <Sparkles className="w-5 h-5 text-teal-400 animate-pulse" />
               <h2 className="font-bold text-white text-base">
                 1-Line AI Requirement Generator
               </h2>
@@ -272,13 +272,13 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                 onChange={e => setAiInput(e.target.value)}
                 onKeyDown={e => e.key === 'Enter' && handleAiAutoFill()}
                 placeholder="e.g., Need a college website, 10k, 1 week..."
-                className="flex-1 px-4 py-2.5 bg-slate-800/90 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                className="flex-1 px-4 py-2.5 bg-slate-800/90 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
               />
               <button
                 type="button"
                 onClick={handleAiAutoFill}
                 disabled={isAiLoading || !aiInput.trim()}
-                className="px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center space-x-1.5 transition shrink-0"
+                className="px-4 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white text-xs font-semibold flex items-center space-x-1.5 transition shrink-0"
               >
                 {isAiLoading ? (
                   <span>Analyzing...</span>
@@ -297,21 +297,21 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
               <button
                 type="button"
                 onClick={() => setAiInput('Need a college website, 10k, 1 week')}
-                className="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-indigo-300 hover:text-white hover:bg-slate-700 transition"
+                className="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-teal-300 hover:text-white hover:bg-slate-700 transition"
               >
                 College Website 10k 1wk
               </button>
               <button
                 type="button"
                 onClick={() => setAiInput('Flutter grocery delivery app with cart and tracking, 25000, 14 days')}
-                className="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-indigo-300 hover:text-white hover:bg-slate-700 transition"
+                className="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-teal-300 hover:text-white hover:bg-slate-700 transition"
               >
                 Flutter App 25k 14d
               </button>
               <button
                 type="button"
                 onClick={() => setAiInput('Minimalist brand logo and packaging for tea startup, 6k, 4 days')}
-                className="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-indigo-300 hover:text-white hover:bg-slate-700 transition"
+                className="px-2 py-0.5 rounded bg-slate-800 text-[11px] text-teal-300 hover:text-white hover:bg-slate-700 transition"
               >
                 Tea Brand Logo 6k 4d
               </button>
@@ -319,7 +319,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
           </div>
 
           {/* Form */}
-          <form onSubmit={handleCreateRequirement} className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-5">
+          <form onSubmit={handleCreateRequirement} className="p-6 rounded-xl bg-slate-900 border border-slate-800 space-y-5">
             <h3 className="font-bold text-white text-base">Requirement Specification</h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -330,7 +330,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   value={formTitle}
                   onChange={e => setFormTitle(e.target.value)}
                   placeholder="e.g., College Website with CMS & Student Portal"
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                   required
                 />
               </div>
@@ -340,7 +340,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                 <select
                   value={formCategory}
                   onChange={e => setFormCategory(e.target.value as RequirementCategory)}
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-teal-500"
                 >
                   <option value="Web Development">Web Development</option>
                   <option value="Mobile App">Mobile App</option>
@@ -361,7 +361,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   onChange={e => setFormBudget(Number(e.target.value))}
                   placeholder="10000"
                   min={500}
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-teal-500"
                   required
                 />
               </div>
@@ -374,7 +374,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   onChange={e => setFormDeadline(Number(e.target.value))}
                   placeholder="7"
                   min={1}
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-teal-500"
                   required
                 />
               </div>
@@ -384,7 +384,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                 <select
                   value={formPriority}
                   onChange={e => setFormPriority(e.target.value as RequirementPriority)}
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-teal-500"
                 >
                   <option value="Low">Low Priority</option>
                   <option value="Medium">Medium Priority</option>
@@ -399,7 +399,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   value={formSkills}
                   onChange={e => setFormSkills(e.target.value)}
                   placeholder="React, Responsive UI, Admin Panel, Tailwind CSS"
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white focus:outline-none focus:border-teal-500"
                 />
               </div>
 
@@ -410,7 +410,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   value={formDescription}
                   onChange={e => setFormDescription(e.target.value)}
                   placeholder="Detail the technical expectations, deliverables, and expectations..."
-                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3.5 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                   required
                 />
               </div>
@@ -426,7 +426,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold shadow-lg shadow-indigo-600/30 transition"
+                className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold shadow-sm transition"
               >
                 Publish & Start Reverse Bidding
               </button>
@@ -435,16 +435,16 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
         </div>
       ) : requirements.length === 0 ? (
         /* EMPTY STATE IN FULL WORKING MODEL MODE */
-        <div className="p-12 text-center rounded-3xl bg-slate-900 border border-slate-800 space-y-5">
-          <div className="w-14 h-14 mx-auto rounded-2xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 flex items-center justify-center">
+        <div className="p-12 text-center rounded-xl bg-slate-900 border border-slate-800 space-y-5">
+          <div className="w-14 h-14 mx-auto rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-400 flex items-center justify-center">
             <Sparkles className="w-7 h-7" />
           </div>
           <div className="space-y-1.5">
-            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-semibold">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center space-x-1.5 px-3 py-1 rounded-full bg-teal-500/10 text-teal-400 text-xs font-semibold">
+              <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
               <span>Full Production Working Model (Demo OFF)</span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-white">No Requirements Published Yet</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-white">No Requirements Published Yet</h3>
             <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
               Start by posting your custom project requirement with budget and deadline. Qualified providers will submit competitive bids with live reverse bidding!
             </p>
@@ -452,7 +452,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <button
               onClick={() => setSubTab('create')}
-              className="px-6 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-lg shadow-indigo-600/30 flex items-center space-x-2 transition"
+              className="px-6 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm flex items-center space-x-2 transition"
             >
               <Plus className="w-4 h-4" />
               <span>Post Your First Project Need</span>
@@ -463,7 +463,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
         /* ACTIVE REQUIREMENTS & COMPARISON DASHBOARD */
         <div className="space-y-8">
           {/* Active Requirements Selector Bar */}
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-2xl bg-slate-900 border border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800">
             <div className="flex items-center space-x-3 overflow-x-auto pb-1 sm:pb-0">
               <span className="text-xs text-slate-400 font-semibold shrink-0">Active Needs:</span>
               {requirements.map(req => {
@@ -475,7 +475,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                     onClick={() => setSelectedRequirementId(req.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-medium whitespace-nowrap transition flex items-center space-x-2 ${
                       isSelected
-                        ? 'bg-indigo-600 text-white shadow-md'
+                        ? 'bg-teal-600 text-white shadow-sm'
                         : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                     }`}
                   >
@@ -494,7 +494,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                 <Clock
                   className={`w-4 h-4 ${
                     timerUrgency === 'green'
-                      ? 'text-emerald-400'
+                      ? 'text-teal-400'
                       : timerUrgency === 'amber'
                       ? 'text-amber-400'
                       : 'text-rose-400 animate-pulse'
@@ -505,7 +505,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   <strong
                     className={`font-mono font-bold ${
                       timerUrgency === 'green'
-                        ? 'text-emerald-400'
+                        ? 'text-teal-400'
                         : timerUrgency === 'amber'
                         ? 'text-amber-400'
                         : 'text-rose-400'
@@ -520,11 +520,11 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
 
           {/* Current Requirement Hero Header */}
           {currentReq && (
-            <div className="p-7 rounded-3xl bg-slate-900/90 border border-slate-700/80 shadow-2xl space-y-5 glow-primary backdrop-blur-xl">
+            <div className="p-7 rounded-xl bg-slate-900/90 border border-slate-700/80 shadow-sm space-y-5">
               <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-5">
                 <div className="space-y-2 flex-1">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                    <span className="text-[11px] font-extrabold uppercase tracking-widest px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30">
                       {currentReq.category}
                     </span>
                     <span className="text-xs text-slate-500">·</span>
@@ -532,12 +532,12 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                     <span className="text-xs text-slate-500">·</span>
                     <span className="text-xs text-slate-400">Location: {currentReq.location || 'Remote'}</span>
                     {currentReq.isDemo && (
-                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                      <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30">
                         Demo Mode Active
                       </span>
                     )}
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
+                  <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
                     {currentReq.title}
                   </h2>
                   <p className="text-xs sm:text-sm text-slate-300 leading-relaxed max-w-3xl">
@@ -557,14 +557,14 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
 
                 {/* Right Stat Card & Status */}
                 <div className="flex flex-wrap lg:flex-col items-end gap-3 shrink-0">
-                  <div className="flex items-center space-x-5 p-4 rounded-2xl bg-slate-800/80 border border-slate-700 text-right shadow-inner">
+                  <div className="flex items-center space-x-5 p-4 rounded-xl bg-slate-800/80 border border-slate-700 text-right shadow-inner">
                     <div>
                       <span className="text-[10px] text-slate-400 block uppercase font-bold tracking-wider">Target Budget</span>
-                      <span className="text-xl font-black text-white">₹{currentReq.budget.toLocaleString('en-IN')}</span>
+                      <span className="text-xl font-bold text-white">₹{currentReq.budget.toLocaleString('en-IN')}</span>
                     </div>
                     <div className="border-l border-slate-700 pl-5">
-                      <span className="text-[10px] text-emerald-400 block uppercase font-bold tracking-wider">Lowest Bid</span>
-                      <span className="text-xl font-black text-emerald-400">
+                      <span className="text-[10px] text-teal-400 block uppercase font-bold tracking-wider">Lowest Bid</span>
+                      <span className="text-xl font-bold text-teal-400">
                         ₹{(currentReq.lowestBid || currentReq.budget).toLocaleString('en-IN')}
                       </span>
                     </div>
@@ -577,7 +577,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                       className="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-xs font-bold flex items-center space-x-1.5 transition shadow-sm cursor-pointer"
                       title="Download PDF Comparison Matrix"
                     >
-                      <FileText className="w-3.5 h-3.5 text-indigo-400" />
+                      <FileText className="w-3.5 h-3.5 text-teal-400" />
                       <span>{t.exportPdf}</span>
                     </button>
 
@@ -585,10 +585,10 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                     {currentReq.isDemo && (
                       <button
                         onClick={simulateReverseBidDrop}
-                        className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600/30 to-teal-600/30 hover:from-emerald-600/40 hover:to-teal-600/40 border border-emerald-500/50 text-emerald-300 text-xs font-extrabold flex items-center space-x-1.5 transition cursor-pointer shadow-md"
+                        className="px-4 py-2.5 rounded-xl bg-teal-50 border border-teal-500/50 text-teal-300 text-xs font-extrabold flex items-center space-x-1.5 transition cursor-pointer shadow-sm"
                         title="Simulate live downward bid revision"
                       >
-                        <TrendingDown className="w-3.5 h-3.5 text-emerald-400" />
+                        <TrendingDown className="w-3.5 h-3.5 text-teal-400" />
                         <span>Simulate Live Bid Drop</span>
                       </button>
                     )}
@@ -598,16 +598,16 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
 
               {/* Status Banner if Matched */}
               {currentReq.status === 'matched' && selectedOffer && (
-                <div className="p-4 rounded-2xl bg-gradient-to-r from-emerald-950/40 to-slate-900 border border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-lg">
+                <div className="p-4 rounded-xl bg-teal-50 border border-teal-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-sm">
                   <div className="flex items-center space-x-3.5">
-                    <div className="w-10 h-10 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center font-bold">
-                      <Check className="w-6 h-6 text-emerald-400" />
+                    <div className="w-10 h-10 rounded-xl bg-teal-500/20 text-teal-400 flex items-center justify-center font-bold">
+                      <Check className="w-6 h-6 text-teal-400" />
                     </div>
                     <div>
-                      <h4 className="text-sm font-extrabold text-emerald-300">
+                      <h4 className="text-sm font-extrabold text-teal-300">
                         Provider Successfully Selected & Matched
                       </h4>
-                      <p className="text-xs text-emerald-400/90 mt-0.5">
+                      <p className="text-xs text-teal-400/90 mt-0.5">
                         Awarded to {selectedOffer.providerName} for ₹{selectedOffer.price.toLocaleString('en-IN')} (Saved ₹{(currentReq.budget - selectedOffer.price).toLocaleString('en-IN')} vs target budget).
                       </p>
                     </div>
@@ -616,14 +616,14 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   {!currentReq.reviewed ? (
                     <button
                       onClick={() => onOpenReviewModal(selectedOffer, currentReq)}
-                      className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-black flex items-center space-x-1.5 transition shadow-lg shadow-emerald-600/30 cursor-pointer"
+                      className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold flex items-center space-x-1.5 transition shadow-sm cursor-pointer"
                     >
                       <Star className="w-3.5 h-3.5 fill-white" />
                       <span>Rate & Review Completion</span>
                     </button>
                   ) : (
-                    <span className="text-xs font-bold text-emerald-300 flex items-center space-x-1">
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                    <span className="text-xs font-bold text-teal-300 flex items-center space-x-1">
+                      <CheckCircle2 className="w-4 h-4 text-teal-400" />
                       <span>Review Recorded & Trust Score Updated</span>
                     </span>
                   )}
@@ -634,63 +634,59 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
 
           {/* KPI Dashboard Metrics */}
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            <div className="p-5 rounded-2xl glass-card-mass border border-slate-800/80 shadow-lg relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-indigo-500/10 rounded-full blur-xl pointer-events-none" />
+            <div className="p-5 rounded-xl glass-card-mass border border-slate-800/80 shadow-sm relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Offers Received</span>
-                <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <span className="w-2 h-2 rounded-full bg-teal-400 animate-pulse" />
               </div>
-              <div className="text-3xl font-black text-white mt-1.5 font-mono tabular-nums">{currentOffers.length}</div>
-              <p className="text-[11px] text-emerald-400 font-semibold mt-1 flex items-center space-x-1">
-                <span>⚡ Live reverse bidding</span>
+              <div className="text-3xl font-bold text-white mt-1.5 font-mono tabular-nums">{currentOffers.length}</div>
+              <p className="text-[11px] text-teal-400 font-semibold mt-1 flex items-center space-x-1">
+                <span>Live reverse bidding</span>
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl glass-card-mass border border-slate-800/80 shadow-lg relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-emerald-500/10 rounded-full blur-xl pointer-events-none" />
+            <div className="p-5 rounded-xl glass-card-mass border border-slate-800/80 shadow-sm relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Top Match Score</span>
-                <span className="text-[10px] font-bold text-emerald-400 font-mono">WEIGHTED</span>
+                <span className="text-[10px] font-bold text-teal-400 font-mono">WEIGHTED</span>
               </div>
-              <div className="text-3xl font-black text-emerald-400 mt-1.5 font-mono tabular-nums">
+              <div className="text-3xl font-bold text-teal-400 mt-1.5 font-mono tabular-nums">
                 {bestOffer ? `${bestOffer.matchScore}%` : 'N/A'}
               </div>
               <p className="text-[11px] text-slate-300 font-medium mt-1 truncate">{bestOffer?.providerName || 'Evaluating'}</p>
             </div>
 
-            <div className="p-5 rounded-2xl glass-card-mass border border-slate-800/80 shadow-lg relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-teal-500/10 rounded-full blur-xl pointer-events-none" />
+            <div className="p-5 rounded-xl glass-card-mass border border-slate-800/80 shadow-sm relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Max Budget Saved</span>
                 <span className="text-[10px] font-bold text-teal-400 font-mono">CASH SAVED</span>
               </div>
-              <div className="text-3xl font-black text-emerald-400 mt-1.5 font-mono tabular-nums">
+              <div className="text-3xl font-bold text-teal-400 mt-1.5 font-mono tabular-nums">
                 {currentReq && lowestPriceVal < currentReq.budget
                   ? `₹${(currentReq.budget - lowestPriceVal).toLocaleString('en-IN')}`
                   : '₹0'}
               </div>
-              <p className="text-[11px] text-emerald-300 font-semibold mt-1">
+              <p className="text-[11px] text-teal-300 font-semibold mt-1">
                 {currentReq && lowestPriceVal < currentReq.budget
                   ? `${Math.round(((currentReq.budget - lowestPriceVal) / currentReq.budget) * 100)}% savings vs budget`
                   : 'At budget'}
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl glass-card-mass border border-slate-800/80 shadow-lg relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/10 rounded-full blur-xl pointer-events-none" />
+            <div className="p-5 rounded-xl glass-card-mass border border-slate-800/80 shadow-sm relative overflow-hidden group">
               <div className="flex items-center justify-between">
                 <span className="text-xs text-slate-400 font-bold uppercase tracking-wider">Fastest Delivery</span>
-                <span className="text-[10px] font-bold text-indigo-400 font-mono">SLA</span>
+                <span className="text-[10px] font-bold text-teal-400 font-mono">SLA</span>
               </div>
-              <div className="text-3xl font-black text-indigo-400 mt-1.5 font-mono tabular-nums">
+              <div className="text-3xl font-bold text-teal-400 mt-1.5 font-mono tabular-nums">
                 {currentOffers.length > 0 ? `${fastestDeliveryVal} days` : 'N/A'}
               </div>
-              <p className="text-[11px] text-indigo-300 font-medium mt-1">Guaranteed turnaround</p>
+              <p className="text-[11px] text-teal-300 font-medium mt-1">Guaranteed turnaround</p>
             </div>
           </div>
 
           {/* Sort & Filter Bar */}
-          <div className="p-4 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+          <div className="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               {/* Sort Toggles */}
               <div className="flex items-center space-x-1">
@@ -702,7 +698,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   onClick={() => setSortBy('best_match')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                     sortBy === 'best_match'
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-teal-600 text-white'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                   }`}
                 >
@@ -712,7 +708,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   onClick={() => setSortBy('lowest_price')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                     sortBy === 'lowest_price'
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-teal-600 text-white'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                   }`}
                 >
@@ -722,7 +718,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   onClick={() => setSortBy('fastest_delivery')}
                   className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition ${
                     sortBy === 'fastest_delivery'
-                      ? 'bg-indigo-600 text-white'
+                      ? 'bg-teal-600 text-white'
                       : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
                   }`}
                 >
@@ -736,7 +732,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   onClick={() => setShowFilters(!showFilters)}
                   className={`px-3 py-1.5 rounded-lg border text-xs font-medium flex items-center space-x-1.5 transition ${
                     showFilters || filterVerifiedOnly || filterMinTrust > 0
-                      ? 'bg-indigo-500/10 border-indigo-500/40 text-indigo-300'
+                      ? 'bg-teal-500/10 border-teal-500/40 text-teal-300'
                       : 'bg-slate-800 border-slate-700 text-slate-300 hover:bg-slate-700'
                   }`}
                 >
@@ -754,7 +750,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                     type="checkbox"
                     checked={filterVerifiedOnly}
                     onChange={e => setFilterVerifiedOnly(e.target.checked)}
-                    className="w-4 h-4 rounded border-slate-700 text-indigo-600 focus:ring-0 bg-slate-800"
+                    className="w-4 h-4 rounded border-slate-700 text-teal-600 focus:ring-0 bg-slate-800"
                   />
                   <span className="text-slate-300">Verified Providers Only</span>
                 </label>
@@ -778,7 +774,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                       setFilterVerifiedOnly(false);
                       setFilterMinTrust(0);
                     }}
-                    className="text-xs text-indigo-400 hover:underline"
+                    className="text-xs text-teal-400 hover:underline"
                   >
                     Reset Filters
                   </button>
@@ -788,7 +784,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
           </div>
 
           {/* SIDE-BY-SIDE COMPARISON TABLE MATRIX */}
-          <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 overflow-hidden">
+          <div className="p-6 rounded-xl bg-slate-900 border border-slate-800 space-y-4 overflow-hidden">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-white text-base">Comparison Matrix</h3>
@@ -796,7 +792,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
               </div>
               <button
                 onClick={handleExport}
-                className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center space-x-1"
+                className="text-xs font-semibold text-teal-400 hover:text-teal-300 flex items-center space-x-1"
               >
                 <span>Export to PDF</span>
                 <ChevronRight className="w-3.5 h-3.5" />
@@ -813,7 +809,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <div className="flex items-center space-x-1.5">
                           <span className="text-white font-bold">{o.providerName}</span>
                           {o.id === bestOffer?.id && (
-                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">
+                            <span className="px-1.5 py-0.5 rounded bg-teal-500/20 text-teal-300 text-[10px] font-bold">
                               ★ Best
                             </span>
                           )}
@@ -832,7 +828,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <td
                           key={o.id}
                           className={`py-3 px-4 font-bold ${
-                            isBest ? 'bg-emerald-500/10 text-emerald-400 font-black' : ''
+                            isBest ? 'bg-teal-500/10 text-teal-400 font-bold' : ''
                           }`}
                         >
                           ₹{o.price.toLocaleString('en-IN')}
@@ -851,7 +847,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <td
                           key={o.id}
                           className={`py-3 px-4 ${
-                            isBest ? 'bg-emerald-500/10 text-emerald-400 font-bold' : ''
+                            isBest ? 'bg-teal-500/10 text-teal-400 font-bold' : ''
                           }`}
                         >
                           {o.deliveryDays} Days
@@ -890,7 +886,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <td
                           key={o.id}
                           className={`py-3 px-4 ${
-                            isBest ? 'bg-emerald-500/10 text-emerald-400 font-bold' : ''
+                            isBest ? 'bg-teal-500/10 text-teal-400 font-bold' : ''
                           }`}
                         >
                           ★ {o.providerRating}
@@ -903,7 +899,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                   <tr>
                     <td className="py-3 px-4 font-semibold text-slate-400">Trust Score (0-100)</td>
                     {filteredOffers.map(o => (
-                      <td key={o.id} className="py-3 px-4 font-bold text-indigo-400">
+                      <td key={o.id} className="py-3 px-4 font-bold text-teal-400">
                         {o.providerTrustScore}/100
                       </td>
                     ))}
@@ -916,7 +912,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                       <td key={o.id} className="py-3 px-4">
                         <button
                           onClick={() => currentReq && onOpenScoreModal(o, currentReq)}
-                          className="font-black text-sm text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/50 underline-offset-4"
+                          className="font-bold text-sm text-teal-300 hover:text-teal-200 underline decoration-teal-500/50 underline-offset-4"
                         >
                           {o.matchScore}%
                         </button>
@@ -933,7 +929,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <td
                           key={o.id}
                           className={`py-3 px-4 font-bold ${
-                            diff >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                            diff >= 0 ? 'text-teal-400' : 'text-rose-400'
                           }`}
                         >
                           {diff >= 0 ? `+₹${diff.toLocaleString('en-IN')}` : `-₹${Math.abs(diff).toLocaleString('en-IN')}`}
@@ -960,11 +956,11 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                 return (
                   <div
                     key={offer.id}
-                    className={`rounded-2xl glass-card-mass border transition-all flex flex-col justify-between overflow-hidden relative ${
+                    className={`rounded-xl glass-card-mass border transition-all flex flex-col justify-between overflow-hidden relative ${
                       isSelected
-                        ? 'border-emerald-500 shadow-xl shadow-emerald-500/20'
+                        ? 'border-teal-500 shadow-sm'
                         : isBestMatch
-                        ? 'border-emerald-500/80 shadow-xl shadow-emerald-500/10'
+                        ? 'border-teal-500/80 shadow-sm'
                         : 'border-slate-800 hover:border-slate-700'
                     }`}
                   >
@@ -975,12 +971,12 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <span>Flagged by Fraud Filter: {offer.flagReason}</span>
                       </div>
                     ) : isBestMatch ? (
-                      <div className="bg-gradient-to-r from-emerald-500/20 via-teal-500/20 to-indigo-500/20 border-b border-emerald-500/30 px-4 py-1.5 flex items-center justify-between text-[11px] text-emerald-300 font-extrabold">
+                      <div className="bg-teal-50 border-b border-teal-500/30 px-4 py-1.5 flex items-center justify-between text-[11px] text-teal-300 font-extrabold">
                         <span className="flex items-center space-x-1.5">
-                          <Sparkles className="w-3.5 h-3.5 text-emerald-400" />
+                          <Sparkles className="w-3.5 h-3.5 text-teal-400" />
                           <span>★ TOP VALUE MATCH · 15% SAVINGS</span>
                         </span>
-                        <span className="font-mono text-[10px] text-emerald-400 font-bold uppercase tracking-wider">
+                        <span className="font-mono text-[10px] text-teal-400 font-bold uppercase tracking-wider">
                           ALGORITHM CHOICE
                         </span>
                       </div>
@@ -1000,7 +996,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                               <h4 className="font-bold text-white text-sm">{offer.providerName}</h4>
                               {offer.providerVerified && (
                                 <span title="Admin Verified Provider">
-                                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                                  <ShieldCheck className="w-4 h-4 text-teal-400" />
                                 </span>
                               )}
                             </div>
@@ -1014,9 +1010,9 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <div className="text-right">
                           <button
                             onClick={() => currentReq && onOpenScoreModal(offer, currentReq)}
-                            className={`px-2.5 py-1 rounded-xl text-xs font-black transition flex items-center space-x-1 ${
+                            className={`px-2.5 py-1 rounded-xl text-xs font-bold transition flex items-center space-x-1 ${
                               isBestMatch
-                                ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
+                                ? 'bg-teal-600 text-white shadow-sm'
                                 : 'bg-slate-800 text-slate-200 hover:bg-slate-700'
                             }`}
                             title="Click to view full factor breakdown"
@@ -1042,7 +1038,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                       {/* Reverse Bidding Revisions History */}
                       {offer.priceHistory.length > 1 && (
                         <div className="text-[10px] text-slate-400 space-y-1">
-                          <div className="flex items-center space-x-1 text-emerald-400 font-semibold">
+                          <div className="flex items-center space-x-1 text-teal-400 font-semibold">
                             <TrendingDown className="w-3 h-3" />
                             <span>Reverse Bid Revisions ({offer.revisionCount}/3):</span>
                           </div>
@@ -1052,7 +1048,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                                 key={idx}
                                 className={`px-1.5 py-0.5 rounded ${
                                   idx === offer.priceHistory.length - 1
-                                    ? 'bg-emerald-500/20 text-emerald-300 font-bold'
+                                    ? 'bg-teal-500/20 text-teal-300 font-bold'
                                     : 'bg-slate-800 text-slate-400 line-through'
                                 }`}
                               >
@@ -1068,7 +1064,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <span className="text-slate-400">Budget Comparison:</span>
                         <span
                           className={`font-semibold ${
-                            savings >= 0 ? 'text-emerald-400' : 'text-rose-400'
+                            savings >= 0 ? 'text-teal-400' : 'text-rose-400'
                           }`}
                         >
                           {savings >= 0
@@ -1084,7 +1080,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                           <span className="font-semibold">{offer.providerRating}</span>
                           <span className="text-slate-400">({offer.experienceYears}y exp)</span>
                         </div>
-                        <div className="text-indigo-400 font-semibold text-[11px]">
+                        <div className="text-teal-400 font-semibold text-[11px]">
                           Trust Score: {offer.providerTrustScore}/100
                         </div>
                       </div>
@@ -1139,7 +1135,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
 
                       {/* Select Provider CTA */}
                       {isSelected ? (
-                        <span className="px-3 py-1.5 rounded-xl bg-emerald-500/20 text-emerald-300 text-xs font-bold border border-emerald-500/30 flex items-center space-x-1">
+                        <span className="px-3 py-1.5 rounded-xl bg-teal-500/20 text-teal-300 text-xs font-bold border border-teal-500/30 flex items-center space-x-1">
                           <Check className="w-3.5 h-3.5" />
                           <span>Selected</span>
                         </span>
@@ -1147,7 +1143,7 @@ export const CustomerView: React.FC<CustomerViewProps> = ({
                         <button
                           onClick={() => currentReq && selectProvider(currentReq.id, offer.id)}
                           disabled={currentReq?.status === 'matched'}
-                          className="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-white text-xs font-bold transition shadow-md shadow-indigo-600/20"
+                          className="px-3.5 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-40 text-white text-xs font-bold transition shadow-sm"
                         >
                           Select Provider
                         </button>

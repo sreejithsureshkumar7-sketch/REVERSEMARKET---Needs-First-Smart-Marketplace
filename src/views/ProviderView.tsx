@@ -142,7 +142,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
             onClick={() => setSubTab('browse')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
               subTab === 'browse'
-                ? 'bg-slate-800 text-white shadow-md'
+                ? 'bg-slate-800 text-white shadow-sm'
                 : 'text-slate-400 hover:text-white hover:bg-slate-800/60'
             }`}
           >
@@ -152,7 +152,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
             onClick={() => setSubTab('my_offers')}
             className={`px-4 py-2 rounded-xl text-xs font-semibold transition ${
               subTab === 'my_offers'
-                ? 'bg-blue-600 text-white shadow-lg shadow-blue-600/20'
+                ? 'bg-blue-600 text-white shadow-sm'
                 : 'bg-slate-800 text-slate-400 hover:text-white hover:bg-slate-800/60'
             }`}
           >
@@ -162,12 +162,12 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
       </div>
 
       {/* Provider Trust Score & Metric Showcase Card */}
-      <div className="p-7 rounded-3xl bg-slate-900/90 border border-slate-700/80 shadow-2xl space-y-6 glow-primary backdrop-blur-xl">
+      <div className="p-7 rounded-xl bg-slate-900/90 border border-slate-700/80 shadow-sm space-y-6">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           {/* Trust Score Hero */}
           <div className="flex items-center space-x-5">
-            <div className="relative w-20 h-20 rounded-2xl bg-gradient-to-br from-indigo-500/20 to-emerald-500/20 border border-indigo-500/40 flex items-center justify-center shrink-0 shadow-lg shadow-indigo-500/10">
-              <span className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 to-indigo-300">
+            <div className="relative w-20 h-20 rounded-xl bg-teal-50 border border-teal-500/40 flex items-center justify-center shrink-0 shadow-sm">
+              <span className="text-3xl font-bold text-teal-700">
                 {providerStats.trustScore}
               </span>
               <span className="text-[10px] text-slate-300 font-bold absolute -bottom-2 px-2 py-0.5 rounded-full bg-slate-900 border border-slate-700 font-mono shadow">
@@ -178,7 +178,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
               <div className="flex flex-wrap items-center gap-2">
                 <h3 className="font-extrabold text-white text-lg">Verified Provider Trust Index</h3>
                 {providerStats.verified && (
-                  <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 text-[10px] font-bold flex items-center space-x-1">
+                  <span className="px-2.5 py-0.5 rounded-full bg-teal-500/15 text-teal-400 border border-teal-500/30 text-[10px] font-bold flex items-center space-x-1">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>Admin Certified (+15 pts)</span>
                   </span>
@@ -192,9 +192,9 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
 
           {/* 4 Factor Pills with visual bars */}
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs w-full lg:w-auto">
-            <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
+            <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
               <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Avg Rating (40%)</span>
-              <div className="flex items-center space-x-1 font-black text-white text-base">
+              <div className="flex items-center space-x-1 font-bold text-white text-base">
                 <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
                 <span>{providerStats.avgRating}</span>
                 <span className="text-xs text-slate-400 font-normal">/ 5.0</span>
@@ -202,25 +202,25 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
               <span className="text-[10px] text-slate-400 block">{providerStats.reviewCount} verified reviews</span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
+            <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
               <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Completed (25%)</span>
-              <div className="font-black text-white text-base">
+              <div className="font-bold text-white text-base">
                 {providerStats.completedCount} Projects
               </div>
-              <span className="text-[10px] text-emerald-400 block font-semibold">100% handover rate</span>
+              <span className="text-[10px] text-teal-400 block font-semibold">100% handover rate</span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
+            <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
               <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">Response (20%)</span>
-              <div className="font-black text-indigo-400 text-base">
+              <div className="font-bold text-teal-400 text-base">
                 ~{providerStats.avgResponseMins} Mins
               </div>
-              <span className="text-[10px] text-indigo-300 block font-semibold">Fast response badge</span>
+              <span className="text-[10px] text-teal-300 block font-semibold">Fast response badge</span>
             </div>
 
-            <div className="p-3.5 rounded-2xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
+            <div className="p-3.5 rounded-xl bg-slate-800/80 border border-slate-700/80 space-y-1 shadow-sm">
               <span className="text-slate-400 block text-[10px] uppercase font-bold tracking-wider">KYC Status (15%)</span>
-              <div className="font-black text-emerald-400 text-base">
+              <div className="font-bold text-teal-400 text-base">
                 {providerStats.verified ? 'Verified ✓' : 'Pending'}
               </div>
               <span className="text-[10px] text-slate-400 block">ID & Skill audited</span>
@@ -249,11 +249,11 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
               return (
                 <div
                   key={req.id}
-                  className="p-5 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4 hover:border-slate-700 transition"
+                  className="p-5 rounded-xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4 hover:border-slate-700 transition"
                 >
                   <div className="space-y-2.5">
                     <div className="flex items-center justify-between text-xs">
-                      <span className="px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-400 font-semibold text-[10px] border border-indigo-500/20">
+                      <span className="px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 font-semibold text-[10px] border border-teal-500/20">
                         {req.category}
                       </span>
                       <span className="text-[11px] text-slate-400 flex items-center space-x-1">
@@ -284,7 +284,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                       </div>
                       <div className="text-right">
                         <span className="text-[10px] text-slate-400 uppercase block">Current Lowest Bid</span>
-                        <span className="font-bold text-emerald-400 text-sm">
+                        <span className="font-bold text-teal-400 text-sm">
                           ₹{(req.lowestBid || req.budget).toLocaleString('en-IN')}
                         </span>
                       </div>
@@ -299,7 +299,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                         <button
                           onClick={() => handleOpenRevision(myOfferForReq)}
                           disabled={myOfferForReq.revisionCount >= 3}
-                          className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-semibold text-xs flex items-center space-x-1 transition"
+                          className="px-3 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:opacity-40 text-white font-semibold text-xs flex items-center space-x-1 transition"
                         >
                           <TrendingDown className="w-3.5 h-3.5" />
                           <span>Drop Bid</span>
@@ -308,7 +308,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                     ) : (
                       <button
                         onClick={() => handleOpenSubmitOffer(req)}
-                        className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow-md shadow-blue-600/20"
+                        className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white text-xs font-bold transition shadow-sm"
                       >
                         Submit Proposal & Bid
                       </button>
@@ -333,7 +333,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
 
           <div className="space-y-4">
             {myOffers.length === 0 ? (
-              <div className="p-12 text-center rounded-2xl bg-slate-900 border border-slate-800 text-slate-400">
+              <div className="p-12 text-center rounded-xl bg-slate-900 border border-slate-800 text-slate-400">
                 <p className="text-sm">You haven't submitted any offers yet. Check "Browse Open Needs" to bid!</p>
               </div>
             ) : (
@@ -348,7 +348,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                 return (
                   <div
                     key={offer.id}
-                    className="p-5 rounded-2xl bg-slate-900 border border-slate-800 space-y-4 shadow-lg"
+                    className="p-5 rounded-xl bg-slate-900 border border-slate-800 space-y-4 shadow-sm"
                   >
                     <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
                       <div>
@@ -367,12 +367,12 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                       <div className="flex items-center space-x-2">
                         <div className="px-3 py-1.5 rounded-xl bg-slate-800 border border-slate-700 text-xs">
                           <span className="text-slate-400">Live Rank: </span>
-                          <span className={`font-black ${myRank === 1 ? 'text-emerald-400' : 'text-amber-400'}`}>
+                          <span className={`font-bold ${myRank === 1 ? 'text-teal-400' : 'text-amber-400'}`}>
                             #{myRank} on Price
                           </span>
                         </div>
 
-                        <div className="px-3 py-1.5 rounded-xl bg-indigo-600/20 border border-indigo-500/30 text-indigo-300 text-xs font-bold">
+                        <div className="px-3 py-1.5 rounded-xl bg-teal-600/20 border border-teal-500/30 text-teal-300 text-xs font-bold">
                           {offer.matchScore}% Match
                         </div>
                       </div>
@@ -386,7 +386,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                       </div>
                       <div>
                         <span className="text-slate-400 block text-[11px]">Current Lowest Bid</span>
-                        <span className="text-lg font-bold text-emerald-400">₹{lowestPrice.toLocaleString('en-IN')}</span>
+                        <span className="text-lg font-bold text-teal-400">₹{lowestPrice.toLocaleString('en-IN')}</span>
                         {myRank > 1 && (
                           <span className="text-[10px] text-amber-400 block">
                             (Drop by ₹{(offer.price - lowestPrice + 100).toLocaleString('en-IN')} to take #1)
@@ -415,7 +415,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                         <div className="flex items-center space-x-2 shrink-0">
                           <button
                             onClick={() => respondToCounterOffer(offer.id, true)}
-                            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
+                            className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm transition"
                           >
                             Accept & Finalize Contract
                           </button>
@@ -449,7 +449,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                           <button
                             onClick={() => handleOpenRevision(offer)}
                             disabled={offer.revisionCount >= 3}
-                            className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white text-xs font-bold flex items-center space-x-1 transition shadow"
+                            className="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 disabled:opacity-40 text-white text-xs font-bold flex items-center space-x-1 transition shadow"
                           >
                             <TrendingDown className="w-3.5 h-3.5" />
                             <span>Revise Bid Downward</span>
@@ -467,8 +467,8 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
 
       {/* SUBMIT OFFER MODAL */}
       {biddingReq && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="relative w-full max-w-lg bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fadeIn">
+          <div className="relative w-full max-w-lg bg-slate-900 border border-slate-700 rounded-xl shadow-sm overflow-hidden text-slate-100">
             <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
               <div>
                 <h3 className="font-bold text-white text-base">Submit Competitive Offer</h3>
@@ -576,10 +576,10 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
 
       {/* REVERSE BIDDING DOWNWARD REVISION MODAL */}
       {revisingOffer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-          <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fadeIn">
+          <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl shadow-sm overflow-hidden text-slate-100">
             <div className="px-6 py-4 border-b border-slate-800 flex items-center justify-between">
-              <div className="flex items-center space-x-2 text-emerald-400">
+              <div className="flex items-center space-x-2 text-teal-400">
                 <TrendingDown className="w-5 h-5" />
                 <h3 className="font-bold text-white text-base">Live Reverse Bidding Revision</h3>
               </div>
@@ -635,7 +635,7 @@ export const ProviderView: React.FC<ProviderViewProps> = ({ onOpenChat }) => {
                 </button>
                 <button
                   type="submit"
-                  className="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold flex items-center space-x-1.5 shadow-lg shadow-emerald-600/20"
+                  className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold flex items-center space-x-1.5 shadow-sm"
                 >
                   <TrendingDown className="w-3.5 h-3.5" />
                   <span>Execute Price Drop</span>

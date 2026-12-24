@@ -34,8 +34,8 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fadeIn">
+      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700/80 rounded-xl shadow-sm overflow-hidden text-slate-100">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center space-x-2.5">
             <Award className="w-5 h-5 text-amber-400" />
@@ -54,8 +54,8 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
 
         {submitted ? (
           <div className="p-10 text-center space-y-3">
-            <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
-              <Star className="w-8 h-8 fill-emerald-400 text-emerald-400" />
+            <div className="w-14 h-14 mx-auto rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400">
+              <Star className="w-8 h-8 fill-teal-400 text-teal-400" />
             </div>
             <h4 className="text-lg font-bold text-white">Review Submitted!</h4>
             <p className="text-xs text-slate-400">
@@ -74,7 +74,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
                     onClick={() => setRating(star)}
                     onMouseEnter={() => setHoverRating(star)}
                     onMouseLeave={() => setHoverRating(0)}
-                    className="p-1 text-slate-600 transition hover:scale-110"
+                    className="p-1 text-slate-600 transition"
                   >
                     <Star
                       className={`w-7 h-7 ${
@@ -100,7 +100,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
                 value={comment}
                 onChange={e => setComment(e.target.value)}
                 placeholder="Describe turnaround quality, communication, and technical outcome..."
-                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                className="w-full px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                 required
               />
             </div>
@@ -115,7 +115,7 @@ export const ReviewModal: React.FC<ReviewModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow-lg shadow-amber-500/20"
+                className="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition shadow-sm"
               >
                 Submit Review
               </button>

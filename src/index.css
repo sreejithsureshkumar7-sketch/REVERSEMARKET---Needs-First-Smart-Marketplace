@@ -1,9 +1,47 @@
 @import "tailwindcss";
 
+/* REVERSEMARKET developer theme.
+   One primary colour (teal #0F766E, marketplace trust/money) on neutral
+   white/grey (light) or charcoal (dark). Flat surfaces, 1px borders,
+   8-12px radius, system font. No gradients, glow or glass effects.
+   The components still use Tailwind slate/teal utility names; the slate
+   scale is remapped below to neutral greys so both themes stay flat. */
+
 @layer base {
   :root {
+    color-scheme: light;
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+      "Helvetica Neue", Arial, "Noto Sans Tamil", sans-serif;
+    --bg: #f8f9fa;
+    --surface: #ffffff;
+    --surface-2: #f1f3f5;
+    --surface-3: #e9ecef;
+    --border: #dee2e6;
+    --border-strong: #ced4da;
+    --text: #1a1d21;
+    --text-2: #343a40;
+    --muted: #5c636a;
+    --muted-2: #868e96;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-tint: #e6f4f1;
+  }
+
+  html.dark {
     color-scheme: dark;
-    --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    --bg: #17181a;
+    --surface: #1f2124;
+    --surface-2: #26292d;
+    --surface-3: #2e3237;
+    --border: #343a40;
+    --border-strong: #454d55;
+    --text: #f1f3f5;
+    --text-2: #dee2e6;
+    --muted: #adb5bd;
+    --muted-2: #868e96;
+    --primary: #0f766e;
+    --primary-dark: #115e59;
+    --primary-tint: #0c2b28;
   }
 
   body {
@@ -11,209 +49,136 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    background-color: #060913;
-    color: #f1f5f9;
+    background-color: var(--bg);
+    color: var(--text);
   }
 }
 
-/* Ambient glow accents */
-.glow-primary {
-  box-shadow: 0 0 60px -15px rgba(99, 102, 241, 0.35);
-}
-
-.glow-emerald {
-  box-shadow: 0 0 60px -15px rgba(16, 185, 129, 0.35);
-}
-
-.glow-amber {
-  box-shadow: 0 0 60px -15px rgba(245, 158, 11, 0.35);
-}
-
-.glow-purple {
-  box-shadow: 0 0 60px -15px rgba(168, 85, 247, 0.35);
-}
-
-/* Mass Futuristic Glassmorphism */
-.glass-panel {
-  background: rgba(10, 16, 31, 0.75);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
+/* Flat card (formerly glass). Class names kept so components are untouched. */
+.glass-panel,
 .glass-card-mass {
-  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85) 0%, rgba(10, 15, 30, 0.95) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  box-shadow: none;
 }
 
 .glass-card-mass:hover {
-  border-color: rgba(99, 102, 241, 0.4);
-  transform: translateY(-3px);
-  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.7), 0 0 35px -8px rgba(99, 102, 241, 0.25);
+  border-color: var(--border-strong);
 }
 
-.mass-gradient-border {
-  position: relative;
-  background: rgba(13, 20, 38, 0.85);
-  border-radius: 1.25rem;
+/* --- Neutral remap of the slate utility scale (both themes) --- */
+[class~="bg-slate-950"], [class~="bg-slate-950/60"], [class~="bg-slate-950/85"] {
+  background-color: var(--bg) !important;
+}
+[class~="bg-slate-900"], [class~="bg-slate-900/60"], [class~="bg-slate-900/70"],
+[class~="bg-slate-900/80"], [class~="bg-slate-900/90"] {
+  background-color: var(--surface) !important;
+}
+[class~="bg-slate-800"], [class~="bg-slate-800/30"], [class~="bg-slate-800/40"],
+[class~="bg-slate-800/50"], [class~="bg-slate-800/60"], [class~="bg-slate-800/70"],
+[class~="bg-slate-800/80"], [class~="bg-slate-800/90"] {
+  background-color: var(--surface-2) !important;
+}
+[class~="bg-slate-700"], [class~="bg-slate-700/60"], [class~="bg-slate-700/80"],
+[class~="bg-slate-700/90"] {
+  background-color: var(--surface-3) !important;
+}
+[class~="bg-slate-600"] { background-color: var(--border-strong) !important; }
+[class~="hover:bg-slate-800"]:hover, [class~="hover:bg-slate-800/30"]:hover,
+[class~="hover:bg-slate-800/60"]:hover, [class~="hover:bg-slate-800/80"]:hover {
+  background-color: var(--surface-3) !important;
+}
+[class~="hover:bg-slate-700"]:hover, [class~="hover:bg-slate-700/80"]:hover,
+[class~="hover:bg-slate-700/90"]:hover, [class~="hover:bg-slate-600"]:hover {
+  background-color: var(--border) !important;
 }
 
-.mass-gradient-border::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.5), rgba(16, 185, 129, 0.4), rgba(245, 158, 11, 0.2));
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
+[class~="border-slate-800"], [class~="border-slate-800/60"], [class~="border-slate-800/80"],
+[class~="border-slate-700"], [class~="border-slate-700/60"], [class~="border-slate-700/80"],
+[class~="border-slate-950"] {
+  border-color: var(--border) !important;
+}
+[class~="border-slate-600"] { border-color: var(--border-strong) !important; }
+[class~="border-white/5"] { border-color: var(--border) !important; }
+[class~="divide-slate-800"] > * + *, [class~="divide-slate-800/60"] > * + *,
+[class~="divide-slate-800/80"] > * + * {
+  border-color: var(--border) !important;
+}
+[class~="ring-slate-900"] { --tw-ring-color: var(--bg) !important; }
+
+[class~="text-slate-100"], [class~="text-slate-200"] { color: var(--text) !important; }
+[class~="text-slate-300"] { color: var(--text-2) !important; }
+[class~="text-slate-400"], [class~="text-slate-500"] { color: var(--muted) !important; }
+[class~="text-slate-600"] { color: var(--muted) !important; }
+[class~="text-slate-950"] { color: var(--text) !important; }
+[class~="hover:text-slate-200"]:hover { color: var(--text) !important; }
+[class~="placeholder-slate-400"]::placeholder { color: var(--muted-2) !important; }
+
+header { background-color: var(--bg); }
+
+/* Tint panels: light tint in light mode, deep tint in dark mode. */
+[class~="bg-teal-50"] { background-color: var(--primary-tint) !important; }
+
+/* --- Light mode: pale accent text becomes readable solid shades --- */
+html:not(.dark) [class~="text-white"] { color: var(--text) !important; }
+/* ...except white text sitting on a solid colour button/badge. */
+html:not(.dark) [class~="bg-teal-500"][class~="text-white"],
+html:not(.dark) [class~="bg-teal-600"][class~="text-white"],
+html:not(.dark) [class~="bg-teal-700"][class~="text-white"],
+html:not(.dark) [class~="bg-amber-400"][class~="text-white"],
+html:not(.dark) [class~="bg-amber-500"][class~="text-white"],
+html:not(.dark) [class~="bg-amber-600"][class~="text-white"],
+html:not(.dark) [class~="bg-rose-500"][class~="text-white"],
+html:not(.dark) [class~="bg-rose-600"][class~="text-white"] {
+  color: #ffffff !important;
+}
+html:not(.dark) [class~="text-teal-100"], html:not(.dark) [class~="text-teal-200"],
+html:not(.dark) [class~="text-teal-300"], html:not(.dark) [class~="text-teal-400"] {
+  color: var(--primary) !important;
+}
+html:not(.dark) [class~="hover:text-teal-200"]:hover,
+html:not(.dark) [class~="hover:text-teal-300"]:hover { color: var(--primary-dark) !important; }
+html:not(.dark) [class~="text-amber-200"], html:not(.dark) [class~="text-amber-300"],
+html:not(.dark) [class~="text-amber-400"] { color: #b45309 !important; }
+html:not(.dark) [class~="hover:text-amber-200"]:hover { color: #92400e !important; }
+html:not(.dark) [class~="text-rose-300"], html:not(.dark) [class~="text-rose-400"] {
+  color: #be123c !important;
+}
+html:not(.dark) [class~="hover:text-rose-400"]:hover { color: #9f1239 !important; }
+html:not(.dark) [class~="bg-teal-950/10"], html:not(.dark) [class~="bg-teal-950/20"],
+html:not(.dark) [class~="bg-teal-950/30"], html:not(.dark) [class~="bg-teal-950/40"] {
+  background-color: var(--primary-tint) !important;
+}
+html:not(.dark) [class~="bg-amber-950/30"] { background-color: #fffbeb !important; }
+html:not(.dark) [class~="bg-rose-950/5"], html:not(.dark) [class~="bg-rose-950/10"] {
+  background-color: #fff1f2 !important;
 }
 
-/* Subtle Animated Shimmer for winning bids */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+/* --- Dark mode: deep teal text lifts to a readable tint --- */
+html.dark [class~="text-teal-600"], html.dark [class~="text-teal-700"] {
+  color: #5eead4 !important;
 }
 
-.shimmer-badge {
-  background: linear-gradient(90deg, rgba(16, 185, 129, 0.1) 0%, rgba(16, 185, 129, 0.3) 50%, rgba(16, 185, 129, 0.1) 100%);
-  background-size: 200% 100%;
-  animation: shimmer 3s infinite linear;
-}
-
-/* Subtle tech grid background pattern */
-.bg-tech-grid {
-  background-size: 40px 40px;
-  background-image: 
-    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-}
-
-/* Ticker scroll animation */
+/* Ticker scroll animation (content feature, kept) */
 @keyframes ticker {
-  0% {
-    transform: translateX(0);
-  }
-  100% {
-    transform: translateX(-50%);
-  }
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
 }
-
 .animate-ticker {
   display: inline-flex;
   white-space: nowrap;
   animation: ticker 35s linear infinite;
 }
-
-.animate-ticker:hover {
-  animation-play-state: paused;
-}
-
-@keyframes pulseGlow {
-  0%, 100% {
-    opacity: 0.4;
-    transform: scale(1);
-  }
-  50% {
-    opacity: 0.8;
-    transform: scale(1.05);
-  }
-}
-
-.animate-pulseGlow {
-  animation: pulseGlow 6s ease-in-out infinite;
-}
-
-/* Light mode overrides if user flips to light theme */
-html:not(.dark) {
-  color-scheme: light;
-}
-
-html:not(.dark) body {
-  background-color: #f8fafc;
-  color: #0f172a;
-}
-
-html:not(.dark) header {
-  background-color: rgba(255, 255, 255, 0.95);
-  border-color: #e2e8f0;
-}
-
-html:not(.dark) .bg-slate-900,
-html:not(.dark) .glass-panel,
-html:not(.dark) .glass-panel-interactive {
-  background-color: #ffffff !important;
-  border-color: #e2e8f0 !important;
-  color: #0f172a !important;
-}
-
-html:not(.dark) .bg-slate-950 {
-  background-color: #f8fafc !important;
-}
-
-html:not(.dark) .bg-slate-800 {
-  background-color: #f1f5f9 !important;
-  color: #1e293b !important;
-}
-
-html:not(.dark) .text-white {
-  color: #0f172a !important;
-}
-
-html:not(.dark) .text-slate-200,
-html:not(.dark) .text-slate-300 {
-  color: #334155 !important;
-}
-
-html:not(.dark) .text-slate-400 {
-  color: #64748b !important;
-}
-
-html:not(.dark) .border-slate-800,
-html:not(.dark) .border-slate-700 {
-  border-color: #e2e8f0 !important;
-}
+.animate-ticker:hover { animation-play-state: paused; }
 
 @keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: scale(0.98);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+  from { opacity: 0; }
+  to { opacity: 1; }
 }
+.animate-fadeIn { animation: fadeIn 0.15s ease-out forwards; }
 
-.animate-fadeIn {
-  animation: fadeIn 0.2s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-/* Smooth custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.25);
-  border-radius: 9999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.5);
-}
+/* Plain scrollbars */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-strong); border-radius: 4px; }

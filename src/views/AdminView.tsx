@@ -59,7 +59,7 @@ export const AdminView: React.FC = () => {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
       {/* Top Header */}
       <div className="border-b border-slate-800 pb-5">
-        <div className="flex items-center space-x-2 text-xs text-purple-400 font-semibold mb-1">
+        <div className="flex items-center space-x-2 text-xs text-teal-400 font-semibold mb-1">
           <span>Platform Operations & Integrity</span>
           <span>·</span>
           <span>Admin Portal</span>
@@ -74,45 +74,45 @@ export const AdminView: React.FC = () => {
 
       {/* KPI Stats Grid */}
       <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-        <div className="p-4 rounded-2xl glass-card-mass border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl glass-card-mass border border-slate-800 space-y-1">
           <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Total Users</span>
-          <div className="text-2xl font-black text-white font-mono tabular-nums">{users.length}</div>
+          <div className="text-2xl font-bold text-white font-mono tabular-nums">{users.length}</div>
           <span className="text-[10px] text-slate-400 font-medium">{customers.length} Buyers registered</span>
         </div>
 
-        <div className="p-4 rounded-2xl glass-card-mass border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl glass-card-mass border border-slate-800 space-y-1">
           <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Verified Pool</span>
-          <div className="text-2xl font-black text-blue-400 font-mono tabular-nums">{providers.length}</div>
+          <div className="text-2xl font-bold text-blue-400 font-mono tabular-nums">{providers.length}</div>
           <span className="text-[10px] text-blue-300 font-medium">Specialist providers</span>
         </div>
 
-        <div className="p-4 rounded-2xl glass-card-mass border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl glass-card-mass border border-slate-800 space-y-1">
           <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Active Needs</span>
-          <div className="text-2xl font-black text-white font-mono tabular-nums">{requirements.length}</div>
+          <div className="text-2xl font-bold text-white font-mono tabular-nums">{requirements.length}</div>
           <span className="text-[10px] text-slate-400 font-medium">Live requirements</span>
         </div>
 
-        <div className="p-4 rounded-2xl glass-card-mass border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl glass-card-mass border border-slate-800 space-y-1">
           <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Proposals</span>
-          <div className="text-2xl font-black text-indigo-400 font-mono tabular-nums">{offers.length}</div>
-          <span className="text-[10px] text-indigo-300 font-medium">Reverse bids logged</span>
+          <div className="text-2xl font-bold text-teal-400 font-mono tabular-nums">{offers.length}</div>
+          <span className="text-[10px] text-teal-300 font-medium">Reverse bids logged</span>
         </div>
 
-        <div className="p-4 rounded-2xl glass-card-mass border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl glass-card-mass border border-slate-800 space-y-1">
           <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Matches Closed</span>
-          <div className="text-2xl font-black text-emerald-400 font-mono tabular-nums">{matchedRequirements.length}</div>
-          <span className="text-[10px] text-emerald-300 font-medium">Successful awards</span>
+          <div className="text-2xl font-bold text-teal-400 font-mono tabular-nums">{matchedRequirements.length}</div>
+          <span className="text-[10px] text-teal-300 font-medium">Successful awards</span>
         </div>
 
-        <div className="p-4 rounded-2xl glass-card-mass border border-slate-800 space-y-1">
+        <div className="p-4 rounded-xl glass-card-mass border border-slate-800 space-y-1">
           <span className="text-[11px] text-slate-400 font-semibold uppercase tracking-wider">Buyer Savings</span>
-          <div className="text-2xl font-black text-emerald-400 font-mono tabular-nums">₹{totalBudgetSaved.toLocaleString('en-IN')}</div>
-          <span className="text-[10px] text-emerald-400 font-medium">Cash saved vs budget</span>
+          <div className="text-2xl font-bold text-teal-400 font-mono tabular-nums">₹{totalBudgetSaved.toLocaleString('en-IN')}</div>
+          <span className="text-[10px] text-teal-400 font-medium">Cash saved vs budget</span>
         </div>
       </div>
 
       {/* Flagged Offers Moderation Queue */}
-      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+      <div className="p-6 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-2.5">
             <div className="p-2 rounded-xl bg-rose-500/10 text-rose-400">
@@ -160,7 +160,7 @@ export const AdminView: React.FC = () => {
                       onClick={() => dismissFlag(offer.id)}
                       className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold flex items-center space-x-1"
                     >
-                      <Check className="w-3.5 h-3.5 text-emerald-400" />
+                      <Check className="w-3.5 h-3.5 text-teal-400" />
                       <span>Dismiss Flag</span>
                     </button>
                     <button
@@ -179,7 +179,7 @@ export const AdminView: React.FC = () => {
       </div>
 
       {/* Provider Verification & Trust Score Manager */}
-      <div className="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-4">
+      <div className="p-6 rounded-xl bg-slate-900 border border-slate-800 space-y-4">
         <div>
           <h3 className="font-bold text-white text-base">Provider Pool & Verification Management</h3>
           <p className="text-xs text-slate-400">
@@ -204,7 +204,7 @@ export const AdminView: React.FC = () => {
                     <div className="flex items-center space-x-1.5">
                       <h4 className="font-bold text-white text-sm">{prov.name}</h4>
                       {isVerified ? (
-                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-semibold flex items-center space-x-1">
+                        <span className="text-[10px] px-2 py-0.5 rounded-full bg-teal-500/10 text-teal-400 border border-teal-500/30 font-semibold flex items-center space-x-1">
                           <ShieldCheck className="w-3 h-3" />
                           <span>Verified</span>
                         </span>
@@ -221,7 +221,7 @@ export const AdminView: React.FC = () => {
                 <div className="flex items-center space-x-6 text-xs text-slate-300">
                   <div>
                     <span className="text-slate-400 block text-[10px]">Trust Score</span>
-                    <span className="font-bold text-indigo-400 text-sm">{stats?.trustScore || 70}/100</span>
+                    <span className="font-bold text-teal-400 text-sm">{stats?.trustScore || 70}/100</span>
                   </div>
                   <div>
                     <span className="text-slate-400 block text-[10px]">Client Rating</span>
@@ -235,13 +235,13 @@ export const AdminView: React.FC = () => {
                   {!isVerified ? (
                     <button
                       onClick={() => verifyProvider(prov.id)}
-                      className="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition flex items-center space-x-1"
+                      className="px-3.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-500 text-white text-xs font-bold transition flex items-center space-x-1"
                     >
                       <ShieldCheck className="w-3.5 h-3.5" />
                       <span>Verify (+15 Pts)</span>
                     </button>
                   ) : (
-                    <span className="text-emerald-400 font-semibold text-xs flex items-center space-x-1">
+                    <span className="text-teal-400 font-semibold text-xs flex items-center space-x-1">
                       <CheckCircle2 className="w-4 h-4" />
                       <span>Certified</span>
                     </span>

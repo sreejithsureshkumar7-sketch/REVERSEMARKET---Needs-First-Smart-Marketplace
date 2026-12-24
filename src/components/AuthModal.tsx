@@ -97,12 +97,12 @@ export const AuthModal: React.FC = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-fadeIn">
+      <div className="relative w-full max-w-md bg-slate-900 border border-slate-700 rounded-xl shadow-sm overflow-hidden text-slate-100">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center space-x-2.5">
-            <div className="w-8 h-8 rounded-xl bg-indigo-600 flex items-center justify-center text-white">
+            <div className="w-8 h-8 rounded-xl bg-teal-600 flex items-center justify-center text-white">
               <Layers className="w-4 h-4" />
             </div>
             <div>
@@ -133,7 +133,7 @@ export const AuthModal: React.FC = () => {
             }}
             className={`flex-1 py-3 text-center transition ${
               authMode === 'login'
-                ? 'bg-slate-800 text-white border-b-2 border-indigo-500 font-bold'
+                ? 'bg-slate-800 text-white border-b-2 border-teal-500 font-bold'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -148,7 +148,7 @@ export const AuthModal: React.FC = () => {
             }}
             className={`flex-1 py-3 text-center transition ${
               authMode === 'register'
-                ? 'bg-slate-800 text-white border-b-2 border-indigo-500 font-bold'
+                ? 'bg-slate-800 text-white border-b-2 border-teal-500 font-bold'
                 : 'text-slate-400 hover:text-slate-200'
             }`}
           >
@@ -164,8 +164,8 @@ export const AuthModal: React.FC = () => {
           )}
 
           {successMsg && (
-            <div className="p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-xs font-medium flex items-center space-x-1.5">
-              <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <div className="p-3 rounded-xl bg-teal-500/20 border border-teal-500/30 text-teal-300 text-xs font-medium flex items-center space-x-1.5">
+              <CheckCircle2 className="w-4 h-4 text-teal-400 shrink-0" />
               <span>{successMsg}</span>
             </div>
           )}
@@ -182,7 +182,7 @@ export const AuthModal: React.FC = () => {
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="you@example.com"
-                    className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                     required
                   />
                 </div>
@@ -191,7 +191,7 @@ export const AuthModal: React.FC = () => {
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
                   <label className="text-slate-300 font-medium">Password</label>
-                  <span className="text-[10px] text-indigo-400 cursor-pointer">Default: password123</span>
+                  <span className="text-[10px] text-teal-400 cursor-pointer">Default: password123</span>
                 </div>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -200,7 +200,7 @@ export const AuthModal: React.FC = () => {
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                     required
                   />
                 </div>
@@ -208,7 +208,7 @@ export const AuthModal: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-lg shadow-indigo-600/20"
+                className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition shadow-sm"
               >
                 Sign In to Account
               </button>
@@ -233,7 +233,7 @@ export const AuthModal: React.FC = () => {
                     onClick={() => handleQuickLogin('priya@webstudio.dev', 'password123')}
                     className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-left text-[11px] transition"
                   >
-                    <span className="font-bold text-emerald-400 block">Priya (Top Provider)</span>
+                    <span className="font-bold text-teal-400 block">Priya (Top Provider)</span>
                     <span className="text-[10px] text-slate-400 block truncate">priya@webstudio.dev</span>
                   </button>
 
@@ -251,7 +251,7 @@ export const AuthModal: React.FC = () => {
                     onClick={() => handleQuickLogin('admin@reversemarket.io', 'password123')}
                     className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-left text-[11px] transition"
                   >
-                    <span className="font-bold text-purple-400 block">Platform Overseer (Admin)</span>
+                    <span className="font-bold text-teal-400 block">Platform Overseer (Admin)</span>
                     <span className="text-[10px] text-slate-400 block truncate">admin@reversemarket.io</span>
                   </button>
                 </div>
@@ -268,7 +268,7 @@ export const AuthModal: React.FC = () => {
                     onClick={() => setSelectedRole('customer')}
                     className={`py-2 px-2.5 rounded-xl border text-center font-semibold transition ${
                       role === 'customer'
-                        ? 'bg-emerald-600/20 border-emerald-500 text-emerald-300'
+                        ? 'bg-teal-600/20 border-teal-500 text-teal-300'
                         : 'bg-slate-800 border-slate-700 text-slate-400'
                     }`}
                   >
@@ -290,7 +290,7 @@ export const AuthModal: React.FC = () => {
                     onClick={() => setSelectedRole('admin')}
                     className={`py-2 px-2.5 rounded-xl border text-center font-semibold transition ${
                       role === 'admin'
-                        ? 'bg-purple-600/20 border-purple-500 text-purple-300'
+                        ? 'bg-teal-600/20 border-teal-500 text-teal-300'
                         : 'bg-slate-800 border-slate-700 text-slate-400'
                     }`}
                   >
@@ -308,7 +308,7 @@ export const AuthModal: React.FC = () => {
                     value={name}
                     onChange={e => setName(e.target.value)}
                     placeholder="e.g., Rajesh Kumar"
-                    className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                    className="w-full pl-9 pr-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                     required
                   />
                 </div>
@@ -322,7 +322,7 @@ export const AuthModal: React.FC = () => {
                     value={email}
                     onChange={e => setEmail(e.target.value)}
                     placeholder="rajesh@domain.com"
-                    className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                     required
                   />
                 </div>
@@ -334,7 +334,7 @@ export const AuthModal: React.FC = () => {
                     value={password}
                     onChange={e => setPassword(e.target.value)}
                     placeholder="Min 6 chars"
-                    className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                    className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                     required
                   />
                 </div>
@@ -347,7 +347,7 @@ export const AuthModal: React.FC = () => {
                   value={phone}
                   onChange={e => setPhone(e.target.value)}
                   placeholder="+91 98401 12345"
-                  className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                  className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                 />
               </div>
 
@@ -360,7 +360,7 @@ export const AuthModal: React.FC = () => {
                       value={title}
                       onChange={e => setTitle(e.target.value)}
                       placeholder="e.g., Fullstack Web & Cloud Studio"
-                      className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                     />
                   </div>
 
@@ -371,7 +371,7 @@ export const AuthModal: React.FC = () => {
                       value={skills}
                       onChange={e => setSkills(e.target.value)}
                       placeholder="React, Node.js, Tailwind, Mobile App"
-                      className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+                      className="w-full px-3 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
                     />
                   </div>
                 </>
@@ -379,7 +379,7 @@ export const AuthModal: React.FC = () => {
 
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold transition shadow-lg shadow-indigo-600/20"
+                className="w-full py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold transition shadow-sm"
               >
                 Register & Enter Portal
               </button>

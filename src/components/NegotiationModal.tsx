@@ -46,8 +46,8 @@ export const NegotiationModal: React.FC<NegotiationModalProps> = ({
   const potentialSavings = requirement.budget - customPrice;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-lg bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fadeIn">
+      <div className="relative w-full max-w-lg bg-slate-900 border border-slate-700/80 rounded-xl shadow-sm overflow-hidden text-slate-100">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center space-x-2.5">
@@ -69,7 +69,7 @@ export const NegotiationModal: React.FC<NegotiationModalProps> = ({
 
         {isSent ? (
           <div className="p-10 text-center space-y-3">
-            <div className="w-14 h-14 mx-auto rounded-full bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center text-emerald-400">
+            <div className="w-14 h-14 mx-auto rounded-full bg-teal-500/10 border border-teal-500/30 flex items-center justify-center text-teal-400">
               <Check className="w-8 h-8" />
             </div>
             <h4 className="text-lg font-bold text-white">Counter-Offer Dispatched!</h4>
@@ -92,7 +92,7 @@ export const NegotiationModal: React.FC<NegotiationModalProps> = ({
             </div>
 
             {/* AI Suggestion Card */}
-            <div className="p-4 rounded-xl bg-gradient-to-r from-amber-500/10 to-indigo-500/10 border border-amber-500/20 space-y-2">
+            <div className="p-4 rounded-xl bg-teal-50 border border-amber-500/20 space-y-2">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2 text-xs font-semibold text-amber-300">
                   <Sparkles className="w-4 h-4" />
@@ -122,15 +122,15 @@ export const NegotiationModal: React.FC<NegotiationModalProps> = ({
                   onChange={e => setCustomPrice(Number(e.target.value))}
                   min={100}
                   max={offer.price - 1}
-                  className="w-full pl-8 pr-4 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-white text-sm font-semibold focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                  className="w-full pl-8 pr-4 py-2.5 bg-slate-800/80 border border-slate-700 rounded-xl text-white text-sm font-semibold focus:outline-none focus:border-teal-500 focus:ring-1 focus:ring-teal-500"
                 />
               </div>
             </div>
 
             {/* Summary preview */}
-            <div className="flex items-center justify-between px-3 py-2.5 rounded-lg bg-emerald-950/20 border border-emerald-500/20 text-xs">
-              <span className="text-emerald-300 font-medium">New Projected Buyer Savings:</span>
-              <span className="font-bold text-emerald-400 text-sm">
+            <div className="flex items-center justify-between px-3 py-2.5 rounded-lg bg-teal-950/20 border border-teal-500/20 text-xs">
+              <span className="text-teal-300 font-medium">New Projected Buyer Savings:</span>
+              <span className="font-bold text-teal-400 text-sm">
                 ₹{potentialSavings > 0 ? potentialSavings.toLocaleString('en-IN') : 0}
               </span>
             </div>
@@ -146,7 +146,7 @@ export const NegotiationModal: React.FC<NegotiationModalProps> = ({
               </button>
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold flex items-center space-x-2 shadow-lg shadow-indigo-600/20 transition"
+                className="px-5 py-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 text-white text-xs font-semibold flex items-center space-x-2 shadow-sm transition"
               >
                 <span>Dispatch Counter-Offer</span>
                 <Send className="w-3.5 h-3.5" />

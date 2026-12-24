@@ -31,12 +31,12 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-md animate-fadeIn">
-      <div className="relative w-full max-w-2xl bg-slate-900 border border-indigo-500/40 rounded-2xl shadow-2xl overflow-hidden text-slate-100 flex flex-col max-h-[85vh]">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-fadeIn">
+      <div className="relative w-full max-w-2xl bg-slate-900 border border-teal-500/40 rounded-xl shadow-sm overflow-hidden text-slate-100 flex flex-col max-h-[85vh]">
         {/* Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center space-x-3">
-            <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400">
+            <div className="p-2 rounded-xl bg-teal-500/20 text-teal-400">
               <Layers className="w-5 h-5" />
             </div>
             <div>
@@ -65,10 +65,10 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
               className={`px-3 py-1.5 rounded-xl text-xs font-bold flex items-center space-x-2 transition ${
                 isDemoMode
                   ? 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
-                  : 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                  : 'bg-teal-500/20 text-teal-300 border border-teal-500/40'
               }`}
             >
-              {isDemoMode ? <ToggleRight className="w-4 h-4 text-amber-400" /> : <ToggleLeft className="w-4 h-4 text-emerald-400" />}
+              {isDemoMode ? <ToggleRight className="w-4 h-4 text-amber-400" /> : <ToggleLeft className="w-4 h-4 text-teal-400" />}
               <span>{isDemoMode ? 'Demo Mode is ON (Mock Preset)' : 'Full Working Model is ON (Real Production)'}</span>
             </button>
           </div>
@@ -84,11 +84,11 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
             onClick={() => setActiveGuideTab('working_model')}
             className={`flex-1 py-3 text-center transition ${
               activeGuideTab === 'working_model'
-                ? 'bg-slate-800 text-emerald-400 border-b-2 border-emerald-500 font-bold'
+                ? 'bg-slate-800 text-teal-400 border-b-2 border-teal-500 font-bold'
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            🚀 Full Working Model Flow (Real End-to-End)
+            Full Working Model Flow (Real End-to-End)
           </button>
           <button
             onClick={() => setActiveGuideTab('demo_mode')}
@@ -98,7 +98,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            ⚡ Demo Mode (3-Min Hackathon Presentation)
+            Demo Mode (3-Min Hackathon Presentation)
           </button>
         </div>
 
@@ -106,7 +106,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
         <div className="p-6 space-y-4 overflow-y-auto text-xs leading-relaxed">
           {activeGuideTab === 'working_model' ? (
             <div className="space-y-4">
-              <div className="p-3.5 rounded-xl bg-emerald-950/30 border border-emerald-500/30 text-emerald-300">
+              <div className="p-3.5 rounded-xl bg-teal-950/30 border border-teal-500/30 text-teal-300">
                 <strong>Full Working Model Mode:</strong> You can register brand new accounts, create real custom requirements from scratch, switch to provider accounts to submit offers, execute real live reverse bidding, chat, negotiate, and review!
               </div>
 
@@ -114,7 +114,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
               <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 space-y-1.5">
                 <div className="flex items-center justify-between">
                   <span className="font-bold text-white text-sm flex items-center space-x-1.5">
-                    <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">1</span>
+                    <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs">1</span>
                     <span>Sign In or Register (Authentication)</span>
                   </span>
                   <button
@@ -123,7 +123,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
                       setAuthMode('register');
                       setAuthModalOpen(true);
                     }}
-                    className="text-[11px] text-indigo-400 hover:underline font-semibold"
+                    className="text-[11px] text-teal-400 hover:underline font-semibold"
                   >
                     Open Register Modal →
                   </button>
@@ -136,18 +136,18 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
               {/* Step 2 */}
               <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 space-y-1.5">
                 <span className="font-bold text-white text-sm flex items-center space-x-1.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">2</span>
+                  <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs">2</span>
                   <span>Buyer: Post Your Custom Need</span>
                 </span>
                 <p className="text-slate-300">
-                  Go to <strong>Buyer Hub ➔ Post New Need</strong>. Either type naturally in the <em>1-Line AI Requirement Generator</em> (e.g. <code>"Need a Flutter e-commerce app, 25k, 2 weeks"</code>) or fill in the structured form. Your requirement will be published live with a countdown timer!
+                  Go to <strong>Buyer Hub → Post New Need</strong>. Either type naturally in the <em>1-Line AI Requirement Generator</em> (e.g. <code>"Need a Flutter e-commerce app, 25k, 2 weeks"</code>) or fill in the structured form. Your requirement will be published live with a countdown timer!
                 </p>
               </div>
 
               {/* Step 3 */}
               <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 space-y-1.5">
                 <span className="font-bold text-white text-sm flex items-center space-x-1.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">3</span>
+                  <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs">3</span>
                   <span>Provider: Browse Needs & Submit Proposal</span>
                 </span>
                 <p className="text-slate-300">
@@ -158,7 +158,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
               {/* Step 4 */}
               <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 space-y-1.5">
                 <span className="font-bold text-white text-sm flex items-center space-x-1.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">4</span>
+                  <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs">4</span>
                   <span>Live Reverse Bidding & Rank Competition</span>
                 </span>
                 <p className="text-slate-300">
@@ -169,7 +169,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
               {/* Step 5 */}
               <div className="p-3.5 rounded-xl bg-slate-800/50 border border-slate-800 space-y-1.5">
                 <span className="font-bold text-white text-sm flex items-center space-x-1.5">
-                  <span className="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">5</span>
+                  <span className="w-5 h-5 rounded-full bg-teal-500/20 text-teal-400 flex items-center justify-center text-xs">5</span>
                   <span>Compare, Negotiate, Select Provider & Review</span>
                 </span>
                 <p className="text-slate-300">
@@ -206,7 +206,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
               onClose();
               setActiveView('customer');
             }}
-            className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs shadow-md transition"
+            className="px-4 py-2 rounded-xl bg-teal-600 hover:bg-teal-500 text-white font-bold text-xs shadow-sm transition"
           >
             Start with Full Working Model (Demo OFF)
           </button>
@@ -216,7 +216,7 @@ export const WorkingModelGuideModal: React.FC<WorkingModelGuideModalProps> = ({
               setIsDemoMode(true);
               onClose();
             }}
-            className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-md transition"
+            className="px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-xs shadow-sm transition"
           >
             Run Demo Preset (Demo ON)
           </button>

@@ -420,7 +420,7 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       addNotification({
         userId: 'user_admin',
         role: 'admin',
-        title: '⚠️ Offer Flagged for Review',
+        title: 'Offer Flagged for Review',
         message: `${currentUser.name}'s offer on "${req.title}" was flagged: ${spamCheck.reason}`,
         type: 'alert',
       });
@@ -494,7 +494,7 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     addNotification({
       userId: req.userId,
       role: 'customer',
-      title: '📉 Reverse Bid Price Drop!',
+      title: 'Reverse Bid Price Drop!',
       message: `${offer.providerName} lowered their bid from ₹${offer.price.toLocaleString('en-IN')} to ₹${newPrice.toLocaleString('en-IN')} (saves ₹${(req.budget - newPrice).toLocaleString('en-IN')} vs your budget).`,
       type: 'price_drop',
     });
@@ -527,7 +527,7 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     addNotification({
       userId: offer.providerId,
       role: 'provider',
-      title: '🤝 Counter-Offer Received',
+      title: 'Counter-Offer Received',
       message: `The customer proposed a counter-offer of ₹${counterPrice.toLocaleString('en-IN')} for your bid.`,
       type: 'counter',
     });
@@ -600,7 +600,7 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       addNotification({
         userId: req.userId,
         role: 'customer',
-        title: '🎉 Counter-Offer Accepted!',
+        title: 'Counter-Offer Accepted!',
         message: `${offer.providerName} accepted your counter-offer at ₹${finalPrice.toLocaleString('en-IN')}. Match finalized!`,
         type: 'matched',
       });
@@ -674,7 +674,7 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     addNotification({
       userId: offer.providerId,
       role: 'provider',
-      title: '🏆 Contract Awarded!',
+      title: 'Contract Awarded!',
       message: `Congratulations! ${req.customerName} selected your proposal for "${req.title}".`,
       type: 'matched',
     });
@@ -786,7 +786,7 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     addNotification({
       userId: providerId,
       role: 'provider',
-      title: '🌟 New Review & Rating Received',
+      title: 'New Review & Rating Received',
       message: `${currentUser.name} rated your work ${rating}/5: "${comment.slice(0, 45)}..."`,
       type: 'matched',
     });

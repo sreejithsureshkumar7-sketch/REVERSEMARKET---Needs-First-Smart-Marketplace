@@ -85,7 +85,7 @@ const AppContent: React.FC = () => {
   const demoBestOffer = offers.find(o => o.id === 'off_provider_b') || offers[0];
 
   return (
-    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans selection:bg-indigo-500 selection:text-white">
+    <div className="min-h-screen flex flex-col bg-slate-950 text-slate-100 font-sans selection:bg-teal-500 selection:text-white">
       <Navbar
         onOpenChat={() => handleOpenChat()}
         onOpenJudgeGuide={() => setJudgeGuideOpen(true)}

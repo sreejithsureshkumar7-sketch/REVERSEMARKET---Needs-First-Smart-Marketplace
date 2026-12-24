@@ -20,7 +20,7 @@ export const ScoreBreakdownModal: React.FC<ScoreBreakdownModalProps> = ({
       name: 'Budget Compatibility',
       weight: '30%',
       score: offer.scoreBreakdown.budget,
-      color: 'bg-emerald-500',
+      color: 'bg-teal-500',
       icon: TrendingUp,
       details: `Offered ₹${offer.price.toLocaleString('en-IN')} vs target ₹${requirement.budget.toLocaleString('en-IN')} (${requirement.budget - offer.price >= 0 ? `₹${(requirement.budget - offer.price).toLocaleString('en-IN')} under budget` : `₹${(offer.price - requirement.budget).toLocaleString('en-IN')} over budget`}).`,
     },
@@ -36,7 +36,7 @@ export const ScoreBreakdownModal: React.FC<ScoreBreakdownModalProps> = ({
       name: 'Requirement Relevance',
       weight: '30%',
       score: offer.scoreBreakdown.relevance,
-      color: 'bg-indigo-500',
+      color: 'bg-teal-500',
       icon: CheckCircle2,
       details: `Technical keyword and skill alignment with required stack (${requirement.requiredSkills.join(', ')}).`,
     },
@@ -52,19 +52,19 @@ export const ScoreBreakdownModal: React.FC<ScoreBreakdownModalProps> = ({
       name: 'Provider Trust Score',
       weight: '5%',
       score: offer.scoreBreakdown.trust,
-      color: 'bg-purple-500',
+      color: 'bg-teal-500',
       icon: ShieldCheck,
       details: `Holistic score (40% rating, 25% completed projects, 20% response speed, 15% verification status).`,
     },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-xl bg-slate-900 border border-slate-700/80 rounded-2xl shadow-2xl overflow-hidden text-slate-100">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 animate-fadeIn">
+      <div className="relative w-full max-w-xl bg-slate-900 border border-slate-700/80 rounded-xl shadow-sm overflow-hidden text-slate-100">
         {/* Top Header */}
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 font-bold text-lg">
+            <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 font-bold text-lg">
               {offer.matchScore}%
             </div>
             <div>
@@ -83,10 +83,10 @@ export const ScoreBreakdownModal: React.FC<ScoreBreakdownModalProps> = ({
         {/* Content Body */}
         <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
           {/* AI Explanation Pill */}
-          <div className="p-4 rounded-xl bg-indigo-950/40 border border-indigo-500/30 flex items-start space-x-3">
-            <Sparkles className="w-5 h-5 text-indigo-400 shrink-0 mt-0.5" />
-            <div className="text-xs text-indigo-200 leading-relaxed">
-              <span className="font-semibold text-indigo-100">AI Match Assessment: </span>
+          <div className="p-4 rounded-xl bg-teal-950/40 border border-teal-500/30 flex items-start space-x-3">
+            <Sparkles className="w-5 h-5 text-teal-400 shrink-0 mt-0.5" />
+            <div className="text-xs text-teal-200 leading-relaxed">
+              <span className="font-semibold text-teal-100">AI Match Assessment: </span>
               {offer.matchExplanation}
             </div>
           </div>

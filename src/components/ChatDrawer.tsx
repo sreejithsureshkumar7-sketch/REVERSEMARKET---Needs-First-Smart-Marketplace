@@ -48,8 +48,8 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-sm animate-fadeIn">
-      <div className="relative w-full max-w-md bg-slate-900 border-l border-slate-700/80 shadow-2xl flex flex-col h-full text-slate-100">
+    <div className="fixed inset-0 z-50 flex justify-end bg-black/50 animate-fadeIn">
+      <div className="relative w-full max-w-md bg-slate-900 border-l border-slate-700/80 shadow-sm flex flex-col h-full text-slate-100">
         {/* Top Bar */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800 bg-slate-900/90">
           <div className="flex items-center space-x-3">
@@ -59,13 +59,13 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
                 alt={activeProvider?.name}
                 className="w-10 h-10 rounded-full object-cover border border-slate-700"
               />
-              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-slate-900" />
+              <span className="absolute bottom-0 right-0 w-2.5 h-2.5 rounded-full bg-teal-500 ring-2 ring-slate-900" />
             </div>
             <div>
               <div className="flex items-center space-x-1.5">
                 <h3 className="font-semibold text-white text-sm">{activeProvider?.name || 'Provider'}</h3>
                 {activeProvider?.providerStats?.verified && (
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+                  <ShieldCheck className="w-4 h-4 text-teal-400" />
                 )}
               </div>
               <p className="text-[11px] text-slate-400">
@@ -82,9 +82,9 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
         </div>
 
         {/* Notice */}
-        <div className="px-5 py-2 bg-indigo-950/30 border-b border-indigo-900/30 text-[11px] text-indigo-300 flex items-center justify-between">
-          <span>🔒 Shortlisted Verified Provider Channel</span>
-          <span className="text-[10px] text-indigo-400 flex items-center space-x-1">
+        <div className="px-5 py-2 bg-teal-950/30 border-b border-teal-900/30 text-[11px] text-teal-300 flex items-center justify-between">
+          <span>Shortlisted Verified Provider Channel</span>
+          <span className="text-[10px] text-teal-400 flex items-center space-x-1">
             <Clock className="w-3 h-3 inline mr-0.5" />
             avg 12m reply
           </span>
@@ -106,9 +106,9 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
                 >
                   <span className="text-[10px] text-slate-400 mb-1 px-1">{msg.senderName}</span>
                   <div
-                    className={`max-w-[82%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${
+                    className={`max-w-[82%] px-3.5 py-2.5 rounded-xl text-xs leading-relaxed ${
                       isMe
-                        ? 'bg-indigo-600 text-white rounded-br-none'
+                        ? 'bg-teal-600 text-white rounded-br-none'
                         : 'bg-slate-800 text-slate-200 border border-slate-700/80 rounded-bl-none'
                     }`}
                   >
@@ -118,7 +118,7 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
                     <span>
                       {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
                     </span>
-                    {isMe && <CheckCheck className="w-3 h-3 text-indigo-400 inline" />}
+                    {isMe && <CheckCheck className="w-3 h-3 text-teal-400 inline" />}
                   </span>
                 </div>
               );
@@ -134,12 +134,12 @@ export const ChatDrawer: React.FC<ChatDrawerProps> = ({
               value={inputText}
               onChange={e => setInputText(e.target.value)}
               placeholder={`Message ${activeProvider?.name || 'provider'}...`}
-              className="flex-1 px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500"
+              className="flex-1 px-3.5 py-2.5 bg-slate-800 border border-slate-700 rounded-xl text-xs text-white placeholder-slate-400 focus:outline-none focus:border-teal-500"
             />
             <button
               type="submit"
               disabled={!inputText.trim()}
-              className="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 disabled:opacity-50 text-white transition shrink-0"
+              className="p-2.5 rounded-xl bg-teal-600 hover:bg-teal-500 disabled:opacity-50 text-white transition shrink-0"
             >
               <Send className="w-4 h-4" />
             </button>
