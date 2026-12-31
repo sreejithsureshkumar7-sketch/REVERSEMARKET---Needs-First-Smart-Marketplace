@@ -87,10 +87,11 @@ export const AuthModal: React.FC = () => {
     }
   };
 
-  const handleQuickLogin = (userEmail: string, userPass: string) => {
+  // Local demo personas only: no password and no admin role.
+  const handleDemoPersona = (userId: string, personaRole: UserRole) => {
     setErrorMsg('');
-    login(userEmail, userPass);
-    setSuccessMsg('Logged in!');
+    setRole(personaRole, userId);
+    setSuccessMsg('Entered local demo mode.');
     setTimeout(() => {
       setAuthModalOpen(false);
     }, 600);
@@ -191,7 +192,6 @@ export const AuthModal: React.FC = () => {
               <div className="space-y-1.5">
                 <div className="flex justify-between items-center">
                   <label className="text-slate-300 font-medium">Password</label>
-                  <span className="text-[10px] text-teal-400 cursor-pointer">Default: password123</span>
                 </div>
                 <div className="relative">
                   <Lock className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
@@ -216,12 +216,12 @@ export const AuthModal: React.FC = () => {
               {/* Quick One-Click Logins for easy evaluation */}
               <div className="pt-3 border-t border-slate-800 space-y-2">
                 <p className="text-[10px] uppercase tracking-wider font-semibold text-slate-400 text-center">
-                  Instant Test Login Persona (1-Click)
+                  Local Demo Persona (1-Click, No Password, No Admin)
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
-                    onClick={() => handleQuickLogin('ramesh.sundaram@gmail.com', 'password123')}
+                    onClick={() => handleDemoPersona('user_customer_1', 'customer')}
                     className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-left text-[11px] transition"
                   >
                     <span className="font-bold text-white block">Ramesh (Customer)</span>
@@ -230,7 +230,7 @@ export const AuthModal: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => handleQuickLogin('priya@webstudio.dev', 'password123')}
+                    onClick={() => handleDemoPersona('user_provider_b', 'provider')}
                     className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-left text-[11px] transition"
                   >
                     <span className="font-bold text-teal-400 block">Priya (Top Provider)</span>
@@ -239,20 +239,11 @@ export const AuthModal: React.FC = () => {
 
                   <button
                     type="button"
-                    onClick={() => handleQuickLogin('build@devstudiopro.com', 'password123')}
+                    onClick={() => handleDemoPersona('user_provider_c', 'provider')}
                     className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-left text-[11px] transition"
                   >
                     <span className="font-bold text-blue-400 block">DevStudio (Provider)</span>
                     <span className="text-[10px] text-slate-400 block truncate">build@devstudiopro.com</span>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => handleQuickLogin('admin@reversemarket.io', 'password123')}
-                    className="p-2 rounded-lg bg-slate-800/80 hover:bg-slate-700 border border-slate-700 text-left text-[11px] transition"
-                  >
-                    <span className="font-bold text-teal-400 block">Platform Overseer (Admin)</span>
-                    <span className="text-[10px] text-slate-400 block truncate">admin@reversemarket.io</span>
                   </button>
                 </div>
               </div>
@@ -262,7 +253,7 @@ export const AuthModal: React.FC = () => {
             <form onSubmit={handleRegister} className="space-y-4 text-xs">
               <div className="space-y-1.5">
                 <label className="text-slate-300 font-medium">Select Your Role</label>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 gap-2">
                   <button
                     type="button"
                     onClick={() => setSelectedRole('customer')}
@@ -284,17 +275,6 @@ export const AuthModal: React.FC = () => {
                     }`}
                   >
                     Provider / Specialist
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setSelectedRole('admin')}
-                    className={`py-2 px-2.5 rounded-xl border text-center font-semibold transition ${
-                      role === 'admin'
-                        ? 'bg-teal-600/20 border-teal-500 text-teal-300'
-                        : 'bg-slate-800 border-slate-700 text-slate-400'
-                    }`}
-                  >
-                    Admin
                   </button>
                 </div>
               </div>

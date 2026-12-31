@@ -117,7 +117,13 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   // Load from local storage or fallback to defaults
   const [users, setUsers] = useState<User[]>(() => {
     const saved = localStorage.getItem(`${STORAGE_KEY}_users`);
-    return saved ? JSON.parse(saved) : INITIAL_USERS;
+    if (!saved) return INITIAL_USERS;
+    // Drop any stale admin persona / demo passwords saved by older builds.
+    const demoIds = new Set(INITIAL_USERS.map(u => u.id));
+    const parsed = JSON.parse(saved) as User[];
+    return parsed
+      .filter(u => u.role !== 'admin')
+      .map(u => (demoIds.has(u.id) ? { ...u, password: undefined } : u));
   });
 
   const [currentUser, setCurrentUser] = useState<User>(() => users[0]);
@@ -183,8 +189,15 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     if (!found) {
       return { success: false, message: 'User with this email not found.' };
     }
-    if (found.password && found.password !== password) {
-      return { success: false, message: 'Incorrect password. (Default is password123)' };
+    if (!found.password) {
+      return {
+        success: false,
+        message:
+          'This is a local demo persona with no password. Use a 1-click demo persona below, or register a local account.',
+      };
+    }
+    if (found.password !== password) {
+      return { success: false, message: 'Incorrect password. Please try again.' };
     }
     setCurrentUser(found);
     setIsAuthenticated(true);
@@ -201,6 +214,8 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
     title?: string;
     skills?: string[];
   }) => {
+    // Self-registration can never create an admin account.
+    const safeRole: UserRole = data.role === 'provider' ? 'provider' : 'customer';
     const existing = users.find(u => u.email.toLowerCase() === data.email.toLowerCase());
     if (existing) {
       return { success: false, message: 'An account with this email already exists.' };
@@ -211,15 +226,15 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       email: data.email,
       password: data.password,
       phone: data.phone,
-      role: data.role,
+      role: safeRole,
       avatar:
-        data.role === 'customer'
+        safeRole === 'customer'
           ? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150&auto=format&fit=crop&q=80'
           : 'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=150&auto=format&fit=crop&q=80',
-      title: data.title || (data.role === 'customer' ? 'Buyer / Client' : 'Independent Specialist'),
+      title: data.title || (safeRole === 'customer' ? 'Buyer / Client' : 'Independent Specialist'),
       skills: data.skills || [],
       providerStats:
-        data.role === 'provider'
+        safeRole === 'provider'
           ? {
               avgRating: 5.0,
               reviewCount: 0,
@@ -272,20 +287,17 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
   };
 
   const setRole = (role: UserRole, specificUserId?: string) => {
-    if (specificUserId) {
-      const found = users.find(u => u.id === specificUserId);
-      if (found) {
-        setCurrentUser(found);
-        return;
-      }
-    }
-    const found = users.find(u => u.role === role);
+    // Demo/local mode has no admin privilege.
+    const safeRole: UserRole = role === 'provider' ? 'provider' : 'customer';
+    const found = specificUserId
+      ? users.find(u => u.id === specificUserId && u.role !== 'admin')
+      : users.find(u => u.role === safeRole);
     if (found) {
       setCurrentUser(found);
+      setActiveView(found.role === 'provider' ? 'provider' : 'customer');
+    } else {
+      setActiveView(safeRole);
     }
-    if (role === 'customer') setActiveView('customer');
-    else if (role === 'provider') setActiveView('provider');
-    else if (role === 'admin') setActiveView('admin');
   };
 
   const addNotification = (notif: Omit<Notification, 'id' | 'timestamp' | 'read'>) => {
@@ -418,8 +430,8 @@ export const MarketProvider: React.FC<{ children: React.ReactNode }> = ({ childr
 
     if (spamCheck.flagged) {
       addNotification({
-        userId: 'user_admin',
-        role: 'admin',
+        userId: req.userId,
+        role: 'customer',
         title: 'Offer Flagged for Review',
         message: `${currentUser.name}'s offer on "${req.title}" was flagged: ${spamCheck.reason}`,
         type: 'alert',

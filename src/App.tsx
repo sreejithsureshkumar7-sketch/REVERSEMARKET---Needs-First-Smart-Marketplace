@@ -10,7 +10,6 @@ import { Footer } from './components/Footer';
 import { LandingView } from './views/LandingView';
 import { CustomerView } from './views/CustomerView';
 import { ProviderView } from './views/ProviderView';
-import { AdminView } from './views/AdminView';
 import { ScoreBreakdownModal } from './components/ScoreBreakdownModal';
 import { NegotiationModal } from './components/NegotiationModal';
 import { ReviewModal } from './components/ReviewModal';
@@ -106,7 +105,6 @@ const AppContent: React.FC = () => {
         {activeView === 'provider' && (
           <ProviderView onOpenChat={handleOpenChat} />
         )}
-        {activeView === 'admin' && <AdminView />}
       </main>
 
       <Footer />

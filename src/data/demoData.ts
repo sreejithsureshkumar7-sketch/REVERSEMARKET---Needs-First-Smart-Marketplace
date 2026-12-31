@@ -3,14 +3,14 @@ import avatarRamesh from '../assets/images/avatar_ramesh_buyer_1791107211734.jpg
 import avatarApex from '../assets/images/avatar_apex_tech_1791107295155.jpg';
 import avatarPriya from '../assets/images/avatar_priya_studio_1791107228022.jpg';
 import avatarDevStudio from '../assets/images/avatar_devstudio_founder_1791107245511.jpg';
-import avatarAdmin from '../assets/images/avatar_admin_director_1791107311041.jpg';
 
+// Local demo personas for display/demo mode only. They have no passwords
+// and no admin role; real accounts must be created via Register (local only).
 export const INITIAL_USERS: User[] = [
   {
     id: 'user_customer_1',
     name: 'Ramesh Sundaram',
     email: 'ramesh.sundaram@gmail.com',
-    password: 'password123',
     phone: '+91 98401 23456',
     role: 'customer',
     avatar: avatarRamesh,
@@ -20,7 +20,6 @@ export const INITIAL_USERS: User[] = [
     id: 'user_provider_a',
     name: 'Apex Tech Solutions',
     email: 'contact@apextech.in',
-    password: 'password123',
     phone: '+91 98402 34567',
     role: 'provider',
     avatar: avatarApex,
@@ -39,7 +38,6 @@ export const INITIAL_USERS: User[] = [
     id: 'user_provider_b',
     name: 'Priya Web Studio',
     email: 'priya@webstudio.dev',
-    password: 'password123',
     phone: '+91 98403 45678',
     role: 'provider',
     avatar: avatarPriya,
@@ -58,7 +56,6 @@ export const INITIAL_USERS: User[] = [
     id: 'user_provider_c',
     name: 'DevStudio Pro',
     email: 'build@devstudiopro.com',
-    password: 'password123',
     phone: '+91 98404 56789',
     role: 'provider',
     avatar: avatarDevStudio,
@@ -77,7 +74,6 @@ export const INITIAL_USERS: User[] = [
     id: 'user_provider_spam',
     name: 'QuickBot Botsky',
     email: 'fastbid@suspicious.biz',
-    password: 'password123',
     role: 'provider',
     avatar: avatarDevStudio,
     title: 'Automated Bot Bids',
@@ -89,15 +85,6 @@ export const INITIAL_USERS: User[] = [
       verified: false,
       trustScore: 35,
     },
-  },
-  {
-    id: 'user_admin',
-    name: 'Platform Overseer',
-    email: 'admin@reversemarket.io',
-    password: 'password123',
-    role: 'admin',
-    avatar: avatarAdmin,
-    title: 'Marketplace Operations Lead',
   },
 ];
 

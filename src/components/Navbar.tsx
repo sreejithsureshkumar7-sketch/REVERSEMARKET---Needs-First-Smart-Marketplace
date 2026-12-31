@@ -160,16 +160,6 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat, onOpenJudgeGuide }) 
             >
               <span>{t.navProvider}</span>
             </button>
-            <button
-              onClick={() => setActiveView('admin')}
-              className={`px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 ${
-                activeView === 'admin'
-                  ? 'bg-teal-600/20 text-teal-300 border border-teal-500/40 shadow-sm'
-                  : 'text-slate-400 hover:text-slate-200 hover:bg-slate-800/60'
-              }`}
-            >
-              <span>{t.navAdmin}</span>
-            </button>
           </nav>
         </div>
 
@@ -357,9 +347,9 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenChat, onOpenJudgeGuide }) 
 
                 <div className="pt-1">
                   <p className="px-3 py-1 text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
-                    Switch Test Persona
+                    Switch Demo Persona (Local Only)
                   </p>
-                  {users.map(u => (
+                  {users.filter(u => u.role !== 'admin').map(u => (
                     <button
                       key={u.id}
                       onClick={() => {
